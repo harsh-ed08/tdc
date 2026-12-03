@@ -20,6 +20,7 @@ export CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false
 pnpm exec opennextjs-cloudflare build
 
 cp cloudflare/preview-worker.js preview-worker.js
+cp cloudflare/public-services.mjs public-services.mjs
 node --input-type=module <<'JS'
 import { readFileSync, writeFileSync } from 'node:fs'
 
