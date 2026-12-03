@@ -34,3 +34,9 @@ jobs:
           version: '10.34.9'
       - run: pnpm install --frozen-lockfile --ignore-workspace
       - run: bash cloudflare/build.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: payload-preview
+          path: payload-cms/payload-preview.tar.gz
+          if-no-files-found: error
+          retention-days: 3
