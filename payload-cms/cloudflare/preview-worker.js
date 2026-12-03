@@ -1,8 +1,8 @@
 import { timingSafeEqual } from 'node:crypto'
-import { publicServices } from './public-services.mjs'
+import worker from './.open-next/worker.js'
 
 export default {
-  async fetch(request, env, ctx) {
+  fetch(request, env, ctx) {
     const expectedKey = Buffer.from(env.PREVIEW_ACCESS_KEY || '')
     const suppliedKey = Buffer.from(request.headers.get('x-payload-preview-key') || '')
 
@@ -14,11 +14,6 @@ export default {
       return new Response('Not found', { status: 404 })
     }
 
-    if (new URL(request.url).pathname === '/api/public-services') {
-      return publicServices(request, env.D1)
-    }
-
-    const { default: worker } = await import('./.open-next/worker.js')
     const headers = new Headers(request.headers)
     headers.delete('x-payload-preview-key')
     return worker.fetch(new Request(request, { headers }), env, ctx)
