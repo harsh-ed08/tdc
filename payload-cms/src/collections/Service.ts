@@ -13,6 +13,7 @@ export const Services: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', '_status'],
+    enableListViewSelectAPI: true,
   },
 
   access: {
