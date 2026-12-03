@@ -1,5 +1,11 @@
 
 import type { CollectionConfig } from 'payload'
+import {
+  rebuildAfterServiceChange,
+  rebuildAfterServiceDelete,
+  rememberDeletedService,
+  rememberPublishedService,
+} from './servicesRebuild'
 
 export const Services: CollectionConfig = {
   slug: 'services',
@@ -23,6 +29,13 @@ export const Services: CollectionConfig = {
 
   versions: {
     drafts: true,
+  },
+
+  hooks: {
+    beforeChange: [rememberPublishedService],
+    afterChange: [rebuildAfterServiceChange],
+    beforeDelete: [rememberDeletedService],
+    afterDelete: [rebuildAfterServiceDelete],
   },
 
   fields: [

@@ -33,6 +33,7 @@ jobs:
         with:
           version: '10.34.9'
       - run: pnpm install --frozen-lockfile --ignore-workspace
+      - run: node --test cloudflare/services-rebuild.test.mjs
       - run: bash cloudflare/build.sh
       - uses: actions/upload-artifact@v6
         with:

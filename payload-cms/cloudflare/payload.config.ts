@@ -18,6 +18,7 @@ if (!D1 || !secret) {
 
 export default buildConfig({
   ...sharedConfig,
+  auth: { passwordHashIterations: 100_000 },
   secret,
   db: sqliteD1Adapter({ binding: D1, push: false }),
   logger: {
