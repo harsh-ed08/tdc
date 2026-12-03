@@ -1,0 +1,36 @@
+name: Payload Cloudflare build
+
+on:
+  pull_request:
+    paths:
+      - 'payload-cms/**'
+      - '.github/workflows/payload-cloudflare.yml'
+  push:
+    branches: [payload-cloudflare-ci]
+    paths:
+      - 'payload-cms/**'
+      - '.github/workflows/payload-cloudflare.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: payload-cms
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26.13.1'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10.34.9'
+      - run: pnpm install --frozen-lockfile --ignore-workspace
+      - run: bash cloudflare/build.sh
