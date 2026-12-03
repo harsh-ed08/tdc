@@ -29,6 +29,15 @@ To validate packaging locally without deploying:
 npx wrangler deploy --dry-run
 ```
 
+## Services content
+
+Astro fetches Services at build time. For the title-only feed, set
+`PAYLOAD_CMS_URL` to the feed origin and `PAYLOAD_CMS_TITLE_FEED=true`.
+In a local or preview build against the gated preview Worker, supply
+`PAYLOAD_CMS_PREVIEW_KEY` through the build environment. Keep the key out of Git.
+For local Next.js development, leave title-feed mode disabled and run Payload on
+`http://127.0.0.1:3000`.
+
 ## Demo-only indexing policy
 
 Every HTML page includes `noindex, nofollow, noimageindex, nosnippet` metadata.

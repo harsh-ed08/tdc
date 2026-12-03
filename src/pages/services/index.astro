@@ -1,0 +1,57 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Card from "@/components/item/Card.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import MainCta from "@/components/section/MainCta.astro";
+import { getServices, type Service } from "@/utils/services";
+
+let services: Service[] = [];
+let errorMessage = "";
+
+try {
+  services = await getServices();
+} catch (error) {
+  errorMessage = "We couldn't load our services. Please try again shortly.";
+  console.error("Could not load services:", error);
+}
+---
+
+<Layout title="Services" description="Explore Decimal Capital's financing and advisory services." theme="light">
+  <Section theme="light" paddingTop="large" paddingBottom="large" aria-labelledby="services-title">
+    <ContentWrapper>
+      <Heading tag="h1" variant="h1" id="services-title">Our services</Heading>
+      <Paragraph variant="main" maxWidth={44}>Flexible financing and strategic advice shaped around your business requirements and growth ambitions.</Paragraph>
+    </ContentWrapper>
+
+    {errorMessage ? (
+      <Paragraph variant="main" role="alert">{errorMessage}</Paragraph>
+    ) : services.length ? (
+      <Grid medium={2} large={3}>
+        {services.map((service) => service.featuredImageUrl ? (
+          <Card
+            variant="stacked"
+            image={service.featuredImageUrl}
+            imageAlt=""
+            heading={service.title}
+            headingTag="h2"
+            text={service.shortDescription ?? service.heroDescription ?? ""}
+          />
+        ) : (
+          <Card
+            heading={service.title}
+            headingTag="h2"
+            text={service.shortDescription ?? service.heroDescription ?? ""}
+          />
+        ))}
+      </Grid>
+    ) : (
+      <Paragraph variant="main">No services are currently available.</Paragraph>
+    )}
+  </Section>
+
+  <MainCta />
+</Layout>
