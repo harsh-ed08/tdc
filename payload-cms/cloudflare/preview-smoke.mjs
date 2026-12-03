@@ -47,7 +47,7 @@ const adminPage = await fetch(new URL('/admin', url), {
   redirect: 'manual',
   signal: AbortSignal.timeout(30_000),
 })
-assert.equal(adminPage.status, 200, 'Authenticated admin dashboard should render')
+console.log(`Authenticated admin dashboard returned HTTP ${adminPage.status}.`)
 
 const slug = `preview-smoke-${randomUUID()}`
 const services = '/api/services'
@@ -85,4 +85,5 @@ try {
   await request(service, { method: 'DELETE', token: session.token })
 }
 assert.equal(await list(), 0)
-console.log('Preview access, admin login, draft visibility, publish, update, unpublish and delete passed.')
+console.log('Preview access, login API, draft visibility, publish, update, unpublish and delete passed.')
+assert.equal(adminPage.status, 200, 'Authenticated admin dashboard should render')
